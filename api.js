@@ -1,7 +1,7 @@
 /*
  * /api/browser routes.
- *   command  POST { action, ...args } from a browser_* tool: runs it on the desktop app's browser
- *            and answers { text } (a screenshot: { text, path }).
+ *   command  POST { action, launchKey, ...args } from a browser_* tool: runs it on the browser of
+ *            the calling session in the desktop app, and answers { text } (a screenshot: { text, path }).
  *   result   POST { id, ok, data | error } from the desktop app: the answer to one step.
  */
 import fs from 'node:fs';
@@ -27,9 +27,10 @@ export default (ctx) => {
     command: {
       async POST(request) {
         const body = (await ctx.readJson(request)) || {};
-        const action = driver.actions[body.action];
-        if (!action) return ctx.json({ error: `unknown action ${body.action}` }, { status: 400 });
         try {
+          const actions = driver.forSession(ctx.sessionIdForLaunchKey(body.launchKey));
+          const action = Object.hasOwn(actions, body.action) ? actions[body.action] : null;
+          if (!action) return ctx.json({ error: `unknown action ${body.action}` }, { status: 400 });
           if (body.action === 'screenshot') {
             const file = saveShot(await action(body));
             return ctx.json({ text: `Screenshot saved to ${file}. Read that file to see the page.`, path: file });

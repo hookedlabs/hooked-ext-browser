@@ -1,12 +1,14 @@
 'use strict';
 // The browser_* tools: each one is a POST to /api/browser/command, which drives the browser of the
-// hooked desktop app (the Browser tab of a session) and answers with plain text.
+// session in the hooked desktop app (its Browser tab) and answers with plain text. The launch key
+// tells hooked which session calls.
 
 const ref = { type: 'string', description: 'The ref of an element, as browser_snapshot lists it (e.g. "e12")' };
 
 module.exports = ({ httpRequest }) => {
   const call = (action, args = {}) => async (a) => {
-    const r = await httpRequest('POST', '/api/browser/command', { action, ...args, ...(a || {}) });
+    const launchKey = process.env.HOOKED_LAUNCH_KEY || '';
+    const r = await httpRequest('POST', '/api/browser/command', { action, ...args, ...(a || {}), launchKey });
     if (!r.ok) return r;
     return { ok: true, data: r.data && r.data.text ? r.data.text : '' };
   };
@@ -19,8 +21,8 @@ module.exports = ({ httpRequest }) => {
   return {
     tools: [
       tool('browser_open',
-        'Opens a URL in the browser of the hooked desktop app (the Browser tab of the session, which the user sees). ' +
-        'The browser keeps its cookies: sites the user signed in to stay signed in. Then call browser_snapshot to read the page.',
+        'Opens a URL in this session\'s browser in the hooked desktop app (its Browser tab, which the user sees). ' +
+        'The browsers of all sessions share their cookies: sites the user signed in to stay signed in. Then call browser_snapshot to read the page.',
         { url: { type: 'string', description: 'An http(s) URL' } }, ['url'], 'open'),
       tool('browser_snapshot',
         'Reads the page open in the hooked browser: its title, URL, headings, text and every link, button and field, ' +

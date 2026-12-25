@@ -4,8 +4,10 @@ A [hooked](https://github.com/hookedlabs/hooked) extension. It adds a Browser ta
 the macOS desktop app, and gives agents tools to drive it. Install it from the Store tab of the
 Extensions page, or with Install from git and `https://github.com/hookedlabs/hooked-ext-browser`.
 
-The tab shows a WebKit page with back, reload and an address bar. Its cookies are kept across
-launches, so you sign in to a site once. The agent and you share the same page.
+Each session has its own browser: the tab shows a WebKit page with back, reload and an address bar,
+and the session's agent drives the same page. A session's browser closes, and frees its memory, once
+the session is archived. The browsers share their cookies, kept across launches, so you sign in to a
+site once. The tools need a session that hooked launched (it knows the session by its launch key).
 
 ## Tools
 

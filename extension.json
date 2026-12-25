@@ -1,9 +1,9 @@
 {
   "id": "browser",
   "label": "Browser",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "api": 1,
-  "description": "A browser in the sessions of the macOS desktop app (the Browser tab), which you use and the agent drives with browser_* tools: open a page, read it, click, type, take a picture.",
+  "description": "A browser per session in the macOS desktop app (the Browser tab), which you use and the agent drives with browser_* tools: open a page, read it, click, type, take a picture.",
   "icon": "globe",
   "default": false,
   "contributes": {
