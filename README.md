@@ -24,12 +24,10 @@ site once. The tools need a session that hooked launched (it knows the session b
 
 The tools work while the tab is not shown: the page stays loaded at its size, out of sight.
 
-## How it works
+Only the macOS app has the web view. Without it, a tool answers after 15 seconds that no app
+answered.
 
-The extension's service sends each step to the desktop app as a `browserCommand` event, and the app
-answers at `POST /api/browser/result`. The steps are plain (go to a URL, run a script, take a
-picture). The snapshot, click and type logic are scripts in `lib/scripts.js`. Only the macOS app has
-the web view. Without it, a tool answers after 15 seconds that no app answered.
+Contributing: see [AGENTS.md](AGENTS.md).
 
 ## Develop
 
